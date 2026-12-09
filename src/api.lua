@@ -5,7 +5,7 @@ local LIBREFM_API_URL = "https://libre.fm/2.0/"
 local LIBREFM_AUTH_URL = "https://libre.fm/api/auth/?api_key=%api&token=%token"
 local HTTP_TIMEOUT_MS = 15 * 1000
 
--- https://www.libre.fm/api/errorcodes
+-- https://www.last.fm/api/errorcodes
 local LIBREFM_INVALID_PARAMETERS = 6
 local LIBREFM_INVALID_SESSION_KEY = 9
 
