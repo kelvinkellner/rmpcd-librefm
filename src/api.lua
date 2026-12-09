@@ -5,7 +5,7 @@ local LIBREFM_API_URL = "https://libre.fm/2.0/"
 local LIBREFM_AUTH_URL = "https://libre.fm/api/auth/?api_key=%api&token=%token"
 local HTTP_TIMEOUT_MS = 15 * 1000
 
--- https://www.libre.fm/api/errorcodes
+-- https://www.last.fm/api/errorcodes
 local LIBREFM_INVALID_PARAMETERS = 6
 local LIBREFM_INVALID_SESSION_KEY = 9
 
@@ -198,7 +198,8 @@ function Api:update_now_playing(listen)
 	params.api_sig = librefm_api_sig(params, self.shared_secret)
 
 	local resp = http.post(self.api_url, {
-		form = params,
+		headers = {["Content-Type"] = "application/x-www-form-urlencoded"},
+		body = urlencode_table(params),
 		timeout_ms = HTTP_TIMEOUT_MS,
 	})
 
@@ -227,7 +228,8 @@ function Api:scrobble(song, timestamp)
 	params.api_sig = librefm_api_sig(params, self.shared_secret)
 
 	local resp = http.post(self.api_url, {
-		form = params,
+		headers = {["Content-Type"] = "application/x-www-form-urlencoded"},
+		body = urlencode_table(params),
 		timeout_ms = HTTP_TIMEOUT_MS,
 	})
 
