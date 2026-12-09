@@ -1,0 +1,5 @@
+{
+    "author": "kelvinkellner",
+    "name": "librefm",
+    "entry_point": "src/librefm.lua"
+}
