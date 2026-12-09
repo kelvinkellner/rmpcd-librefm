@@ -198,7 +198,8 @@ function Api:update_now_playing(listen)
 	params.api_sig = librefm_api_sig(params, self.shared_secret)
 
 	local resp = http.post(self.api_url, {
-		form = params,
+		headers = {["Content-Type"] = "application/x-www-form-urlencoded"},
+		body = urlencode_table(params),
 		timeout_ms = HTTP_TIMEOUT_MS,
 	})
 
@@ -227,7 +228,8 @@ function Api:scrobble(song, timestamp)
 	params.api_sig = librefm_api_sig(params, self.shared_secret)
 
 	local resp = http.post(self.api_url, {
-		form = params,
+		headers = {["Content-Type"] = "application/x-www-form-urlencoded"},
+		body = urlencode_table(params),
 		timeout_ms = HTTP_TIMEOUT_MS,
 	})
 
