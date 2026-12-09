@@ -10,7 +10,8 @@ To use this plugin:
 
 1. Install [rmpcd](https://rmpc.mierak.dev/rmpcd/) and run `rmpcd init` to get an `init.lua` file.
 2. Navigate to the location where `init.lua` was created (probably `$HOME/.config/rmpcd/`).
-3. Add the following lines to your `init.lua` file to install the plguin:
+3. [Get an API key for Libre.fm](https://libre.fm/api-keys.php).
+4. Add the following lines to your `init.lua` file to install the plguin (update the api key and shared secret values):
     ```lua
     local librefm = rmpcd.install({ url = "https://github.com/kelvinkellner/rmpcd-librefm.git" })
     librefm:setup({
