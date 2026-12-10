@@ -1,6 +1,6 @@
 # rmpcd-librefm
 
-Scrobble your MPD listening history to [LibreFM](https://libre.fm/) from [rmpcd](https://rmpc.mierak.dev/rmpcd/). Based on the built-in [LastFM scrobbling plugin](https://github.com/rmpc-org/rmpcd-lastfm/).
+Scrobble your MPD listening history to [Libre.fm](https://libre.fm/) from [rmpcd](https://rmpc.mierak.dev/rmpcd/).
 
 The plugin marks a track as "playing now" when it starts, then records a listen once you have played half of it or four minutes, whichever comes first.
 
@@ -56,26 +56,10 @@ rmpc sendmessage rmpcd.librefm enable
 rmpc sendmessage rmpcd.lastfm toggle
 ```
 
-### Why?
+## Credits
 
-The [rmpcd documentation](https://rmpc.mierak.dev/rmpcd/) includes a plugin for scrobbling to Last.fm. I wanted to support scrobbling to Libre.fm, so I wrote a copy of the plugin to do that. In addition to scrobbling plays, this plugin includes an option to update the "now playing" section on your Libre.fm profile.
+Based on rmpcd's built-in [Last.fm plugin](https://github.com/rmpc-org/rmpcd-lastfm/).
 
-### Instructions
-
-To use this plugin:
-
-1. Install [rmpcd](https://rmpc.mierak.dev/rmpcd/) and run `rmpcd init` to get an `init.lua` file.
-2. Navigate to the location where `init.lua` was created (probably `$HOME/.config/rmpcd/`).
-3. [Get an API key for Libre.fm](https://libre.fm/api-keys.php).
-4. Add the following lines to your `init.lua` file to install the plguin (update the api key and shared secret values):
-    ```lua
-    local librefm = rmpcd.install({ url = "https://github.com/kelvinkellner/rmpcd-librefm.git" })
-    librefm:setup({
-      api_key = "<libre_fm_api_key>",
-      shared_secret = "<libre_fm_secret>",
-    })
-    ```
-
-### License
+## License
 
 BSD 3-Clause open-source license; see [LICENSE](LICENSE) for complete copyright and license statement.
